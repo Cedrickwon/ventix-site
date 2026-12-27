@@ -1,0 +1,168 @@
+import type { Translations } from "./shop-i18n";
+
+export const detailMessages: Translations = {
+  "제품 목록": ["返回产品列表", "All products", "製品一覧"],
+  "스펙": ["产品规格", "Specifications", "製品仕様"],
+  "크게 보기": ["放大查看", "Enlarge image", "拡大表示"],
+  "네이버 상품 보기": ["在 Naver 查看产品", "View on Naver", "Naver で製品を見る"],
+  "상세정보": ["产品详情", "Product details", "製品詳細"],
+  "네이버 상세정보": ["在 Naver 查看详情", "Details on Naver", "Naver で詳細を見る"],
+  "네이버에서 상품 영상 보기": ["在 Naver 观看产品视频", "Watch on Naver", "Naver で製品動画を見る"],
+  "압축백 사이즈": ["压缩袋尺寸", "Compression bag sizes", "圧縮バッグのサイズ"],
+  "아래 치수 그림과 무게는 8.0 전용 기준입니다.": ["下图尺寸与重量仅适用于 8.0 款。", "The dimensions and weight shown below are for the 8.0 version only.", "以下の寸法図と重量は8.0専用モデルのものです。"],
+  "설치 크기": ["展开尺寸", "Set-up size", "設営サイズ"],
+  "수납 크기": ["收纳尺寸", "Packed size", "収納サイズ"],
+  "무게": ["重量", "Weight", "重量"],
+  "텐트 32 kg, 기타 구성품 10 kg": ["帐篷 32 kg，其他配件 10 kg", "Tent 32 kg, accessories 10 kg", "テント 32 kg、その他付属品 10 kg"],
+  "외피": ["外帐", "Outer fabric", "外幕"],
+  "면 35%, 폴리에스터 65%": ["棉 35%，聚酯纤维 65%", "35% cotton, 65% polyester", "綿35%、ポリエステル65%"],
+  "바닥": ["底布", "Floor", "フロア"],
+  "창 구성": ["窗户配置", "Windows", "窓の構成"],
+  "메쉬, 면혼방, TPU": ["网纱、混纺棉、TPU", "Mesh, cotton blend, TPU", "メッシュ、綿混紡、TPU"],
+  "더블": ["双人款", "Double", "ダブル"],
+  "트리플": ["三人款", "Triple", "トリプル"],
+  "구성": ["包装清单", "Included", "セット内容"],
+  "매트, 수납가방": ["床垫、收纳袋", "Mattress, carry bag", "マット、収納バッグ"],
+  "구조": ["结构", "Construction", "構造"],
+  "이중공간지 드롭스티치": ["双层拉丝结构", "Drop-stitch fabric", "ドロップステッチ構造"],
+  "높이": ["高度", "Height", "高さ"],
+  "측면 높이": ["侧面高度", "Side height", "側面の高さ"],
+  "텐트 무게": ["帐篷重量", "Tent weight", "テント重量"],
+  "타프 무게": ["天幕重量", "Tarp weight", "タープ重量"],
+  "포장 크기": ["包装尺寸", "Package size", "梱包サイズ"],
+  "분리형 PVC": ["可拆卸 PVC 底布", "Removable PVC", "取り外し式PVC"],
+  "메쉬, 면혼방 스킨": ["网纱、混纺棉布", "Mesh, cotton-blend panels", "メッシュ、綿混紡生地"],
+  "색상": ["颜色", "Colors", "カラー"],
+  "그레이, 카키": ["灰色、卡其色", "Gray, khaki", "グレー、カーキ"],
+  "제조국": ["原产国", "Made in", "製造国"],
+  "중국": ["中国", "China", "中国"],
+  "제조 / 수입": ["制造商 / 进口商", "Maker / Importer", "製造元 / 輸入元"],
+  "벤틱스(OEM) / 벤틱스": ["VENTIX (OEM) / VENTIX", "VENTIX (OEM) / VENTIX", "VENTIX (OEM) / VENTIX"],
+  "바닥 면적": ["占地面积", "Floor area", "床面積"],
+  "한 변 / 대각선": ["边长 / 对角线", "Side / diagonal", "一辺 / 対角線"],
+  "최고 높이": ["最高点", "Peak height", "最大高"],
+  "에어폴대 지름": ["气柱直径", "Air pole diameter", "エアポール直径"],
+  "천장창": ["天窗", "Skylights", "天窓"],
+  "탈부착식 TPU 창 3개": ["3 扇可拆卸 TPU 窗", "3 removable TPU windows", "着脱式TPU窓 3枚"],
+  "소재": ["材质", "Materials", "素材"],
+  "옥스포드 1000D, PVC, ABS": ["1000D 牛津布、PVC、ABS", "1000D Oxford, PVC, ABS", "1000Dオックスフォード、PVC、ABS"],
+  "공기 주입": ["充气方式", "Inflation", "空気の注入"],
+  "내장형 전동펌프, 수동 주입구": ["内置电动泵、手动充气口", "Built-in electric pump, manual valve", "電動ポンプ内蔵、手動注入口"],
+  "카키": ["卡其色", "Khaki", "カーキ"],
+  "크기": ["尺寸", "Dimensions", "サイズ"],
+  "옥스포드 1000D, 패브릭 PVC": ["1000D 牛津布、PVC 面料", "1000D Oxford, fabric PVC", "1000Dオックスフォード、PVC生地"],
+  "커버": ["枕套", "Cover", "カバー"],
+  "분리형, 5 mm 스펀지 내장": ["可拆卸，内置 5 mm 海绵", "Removable, with 5 mm foam padding", "取り外し式、5 mmスポンジ内蔵"],
+  "카키, 탄, 베이지, 블랙": ["卡其色、棕褐色、米色、黑色", "Khaki, tan, beige, black", "カーキ、タン、ベージュ、ブラック"],
+  "에어베개, 베개 커버": ["充气枕、枕套", "Air pillow, pillowcase", "エアピロー、枕カバー"],
+  "호환 에어폴대": ["适用气柱", "Compatible poles", "対応エアポール"],
+  "지름 15–17 cm": ["直径 15–17 cm", "15–17 cm diameter", "直径 15–17 cm"],
+  "길이": ["长度", "Length", "長さ"],
+  "폭": ["宽度", "Width", "幅"],
+  "고리 형태": ["环扣形状", "Ring shape", "リング形状"],
+  "D형": ["D 形", "D-ring", "D型"],
+  "8.0 전용 크기": ["8.0 款尺寸", "8.0 size", "8.0用サイズ"],
+  "17.2 전용 크기": ["17.2 款尺寸", "17.2 size", "17.2用サイズ"],
+  "약 1 kg (8.0 전용 기준)": ["约 1 kg（8.0 款）", "Approx. 1 kg (8.0 version)", "約 1 kg（8.0用）"],
+  "210D 나일론, TPU 코팅": ["210D 尼龙、TPU 涂层", "210D nylon, TPU coating", "210Dナイロン、TPUコーティング"],
+  "잠금 방식": ["闭合方式", "Closure", "開閉方式"],
+  "방수 지퍼": ["防水拉链", "Waterproof zipper", "防水ファスナー"],
+  "블랙": ["黑色", "Black", "ブラック"],
+  "라인 테이블": ["Line 折叠桌", "Line Table", "ラインテーブル"],
+  "캠핑 테이블": ["露营桌", "Camping tables", "キャンプテーブル"],
+  "캄 체어": ["Calm 露营椅", "Calm Chair", "カームチェア"],
+  "캠핑 의자": ["露营椅", "Camping chairs", "キャンプチェア"],
+  "쉐이드 타프": ["Shade 天幕", "Shade Tarp", "シェードタープ"],
+  "타프": ["天幕", "Tarps", "タープ"],
+  "스택 박스": ["Stack 收纳箱", "Stack Box", "スタックボックス"],
+  "수납함": ["收纳箱", "Storage boxes", "収納ボックス"],
+  "피치 키트": ["Pitch 搭建套装", "Pitch Kit", "ピッチキット"],
+  "텐트 액세서리": ["帐篷配件", "Tent accessories", "テントアクセサリー"],
+  "옵션별 구성품 안내": ["各选项包含的配件", "What's included by option", "オプション別のセット内容"],
+  "※ 기본 구성: 측면 TPU 창 2개": ["标配：2 扇侧面 TPU 窗", "Included: 2 side TPU windows", "標準付属：側面TPU窓 2枚"],
+  "※ 타프 + 텐트 동시 장착 시 총 4개 필요": ["天幕和帐篷同时安装需要 4 扇窗。", "You need 4 windows to fit both the tarp and the tent.", "タープとテントに同時装着する場合は計4枚必要です。"],
+  "레인커버 신규 출시": ["新款防雨罩", "New rain cover", "レインカバー新発売"],
+  "4차 예약 주문 안내": ["第四批预订通知", "Fourth pre-order update", "第4回予約販売のお知らせ"],
+  "VENTIX NEW SERIES": ["VENTIX 全新系列", "VENTIX New Series", "VENTIX 新シリーズ"],
+  "옵션 고민 끝, 전부 포함 풀세트": ["全套装备，一次配齐", "All-in-one set", "必要なものが揃うフルセット"],
+  "1. 5면 풀 도어 구성": ["1. 五面全开门设计", "1. Full doors on all five sides", "1. 5面すべてがフルドア"],
+  "2. TPU 천장창 3개 포함": ["2. 配备 3 扇 TPU 天窗", "2. Three TPU skylights included", "2. TPU天窓が3枚付属"],
+  "3. PVC 550g 탈부착 텐트바닥": ["3. 550 g PVC 可拆卸底布", "3. Removable 550 g PVC floor", "3. 着脱式550g PVCフロア"],
+  "4. 블랙코팅 타프 기본 포함": ["4. 标配黑胶天幕", "4. Black-coated tarp included", "4. ブラックコーティングタープが標準付属"],
+  "5. 설치에 필요한 모든 구성 포함": ["5. 包含全部搭建配件", "5. Everything you need for setup", "5. 設営に必要な付属品一式"],
+  "펜타쉴터 천장 모습": ["Penta 天幕帐顶部", "Inside the Penta Shelter roof", "ペンタシェルターの天井"],
+  "고정고리가 많음": ["设有多个固定环。", "Multiple attachment loops.", "固定用ループを多数装備。"],
+  "탈부착 TPU창": ["可拆卸 TPU 窗", "Removable TPU windows", "着脱式TPU窓"],
+  "(메쉬창은 탈부착 불가능)": ["网纱窗不可拆卸。", "The mesh windows are not removable.", "メッシュ窓は取り外せません。"],
+  "메쉬창 가림막 오픈": ["掀开网纱窗帘", "Mesh window covers open", "メッシュ窓のカバーを開けた状態"],
+  "연통홀": ["烟囱口", "Stove pipe openings", "煙突穴"],
+  "든든한 17cm 에어폴대 적용": ["坚固的 17 cm 气柱", "Sturdy 17 cm air poles", "頑丈な17cmエアポール"],
+  "벤틱스 기존 모델과 동일한 사이즈로 안정성을 한층 더 강화했습니다": ["沿用 VENTIX 现有型号的气柱尺寸，进一步提升稳定性。", "The poles match the size of existing VENTIX models for added stability.", "従来のVENTIXモデルと同じサイズを採用し、安定性を高めました。"],
+  "X형 탈부착 메쉬": ["X 形可拆卸网纱", "Removable X-shaped mesh", "着脱式X型メッシュ"],
+  "내부에서도 개폐 가능하여 우천 시 외부로 나가지 않아도 편리하게 사용 가능합니다": ["可从帐内开关，下雨时不必走到帐外。", "Open or close it from inside without stepping out into the rain.", "内側からも開閉できるので、雨の日でも外に出る必要がありません。"],
+  "3면 메쉬문 장착": ["三面网纱门", "Mesh doors on three sides", "3面にメッシュドアを装備"],
+  "천장창까지 개방하면 뛰어난 개방감을 느낄 수 있습니다": ["打开天窗后，空间更加通透。", "Open the skylights for an even more spacious feel.", "天窓も開けると、さらに開放感が広がります。"],
+  "5개 도어 전체 개방": ["五扇门全部打开", "All five doors open", "5つのドアを全開にした状態"],
+  "압도적인 개방감": ["视野宽阔，通透明亮。", "An open, panoramic view.", "抜群の開放感。"],
+  "제품 사이즈": ["产品尺寸", "Product dimensions", "製品サイズ"],
+  "L사이즈 예약 판매 안내": ["L 码预售通知", "Size L pre-orders", "Lサイズ予約販売のお知らせ"]
+};
+
+// Use the heading to identify long paragraphs without duplicating the original copy.
+export const detailCopy: Translations = {
+  "4차 예약 주문 안내": [
+    "感谢您对 VENTIX 充气床垫的支持。第四批预订发货延迟，给您带来不便，我们深表歉意。\n\n第四批预订正在进行中，预计发货日期：\n双人款：12 月 22 日至 23 日\n三人款：12 月 29 日至 30 日\n\n具体日期可能随到货和清关进度调整。如备货售罄，预订将提前结束。感谢您的理解。",
+    "Thank you for supporting the VENTIX air mattress. We apologize for the delay in shipping the fourth round of pre-orders.\n\nPre-orders are open. Expected dispatch dates:\nDouble: December 22–23\nTriple: December 29–30\n\nDates may change depending on stock arrival and customs clearance. Pre-orders may close early if stock runs out.",
+    "VENTIX のエアマットをご愛顧いただきありがとうございます。第4回予約分の発送が遅れ、ご迷惑をおかけしております。\n\n現在、第4回のご予約を受付中です。発送予定は以下の通りです。\n2人用：12月22日〜23日\n3人用：12月29日〜30日\n\n入荷や通関の状況により日程が変わる場合があります。予定数に達し次第、受付を終了します。"
+  ],
+  "VENTIX NEW SERIES": [
+    "这是 VENTIX 推出的全新系列。样品已经完成，整体设计、尺寸及材质与最终产品一致。\n\n为进一步提升品质，部分细节及工艺可能有所调整，包括将拉链从银色改为黑色，并优化细节与收边。请在购买时留意。",
+    "This new VENTIX series is shown as a finished sample. The overall design, dimensions and materials match the final product.\n\nSome finishing details may still change. Planned refinements include switching the zippers from silver to black and improving the trim and finish.",
+    "VENTIX の新シリーズです。完成したサンプルの全体的なデザイン、サイズ、素材は発売製品と同じです。\n\n品質向上のため、ファスナーの色をシルバーからブラックに変更し、細部や仕上げを改善する予定です。ご購入の際にご留意ください。"
+  ],
+  "옵션 고민 끝, 전부 포함 풀세트": [
+    "所需配件一应俱全，无需额外购买即可使用。",
+    "Everything you need is included. No extra purchases required.",
+    "必要なものがすべて揃い、追加購入なしですぐに使えます。"
+  ],
+  "1. 5면 풀 도어 구성": [
+    "按需自由开合。可连接 8.0、8.0 Pro、9.7 和 17.2 等型号，连接件需另购。",
+    "Open the doors as needed. Connect to the 8.0, 8.0 Pro, 9.7, 17.2 and other models with a separately sold connector.",
+    "自由に開閉でき、8.0、8.0 Pro、9.7、17.2 などと連結できます。別売のコネクターが必要です。"
+  ],
+  "2. TPU 천장창 3개 포함": [
+    "引入自然光，让空间更加通透。网纱窗不可拆卸。",
+    "Natural light makes the space feel more open. The mesh windows are fixed.",
+    "自然光を取り込み、開放感が広がります。メッシュ窓は取り外せません。"
+  ],
+  "3. PVC 550g 탈부착 텐트바닥": [
+    "防污隔潮，按需拆装。",
+    "Protects against dirt and damp. Attach or remove it as needed.",
+    "汚れや湿気を防ぎ、必要に応じて着脱できます。"
+  ],
+  "4. 블랙코팅 타프 기본 포함": [
+    "遮风挡雨，帮助保暖。",
+    "Shields against wind and rain and helps retain warmth.",
+    "風雨を防ぎ、暖かさを保ちます。"
+  ],
+  "5. 설치에 필요한 모든 구성 포함": [
+    "包含手动气泵、地钉、风绳等配件，无需另购。",
+    "Includes a hand pump, stakes, guy lines and other accessories. No separate purchase needed.",
+    "手動ポンプ、ペグ、ロープなどが付属し、別途購入は不要です。"
+  ],
+  "연통홀": [
+    "共两处，可按需切出圆形开口。",
+    "Two positions are provided for circular cutouts as needed.",
+    "必要に応じて円形に穴を開けられる箇所が2か所あります。"
+  ],
+  "제품 사이즈": [
+    "图片为样品到货后拍摄，更多详情将陆续更新。",
+    "These photos show the sample on arrival. More product details will follow.",
+    "サンプル入荷時に撮影した写真です。詳細は順次更新予定です。"
+  ],
+  "L사이즈 예약 판매 안내": [
+    "感谢您对 VENTIX 压缩袋的支持。L 码现以首发特价 69,000 韩元接受预订，活动结束后售价为 79,000 韩元。\n\n预计 1 月 28 日出厂，计划于韩国春节假期前在韩国境内发货。若生产、到货或清关延迟，可能推迟至假期后（23 日左右）发货。",
+    "Thank you for your interest in the VENTIX compression bag. Size L is available to pre-order at the introductory price of ₩69,000. The regular price will be ₩79,000.\n\nFactory dispatch is planned for January 28, with domestic shipping in Korea targeted before Lunar New Year. Production, supply or customs delays may push dispatch to after the holiday, around the 23rd.",
+    "VENTIX 圧縮バッグをご愛顧いただきありがとうございます。Lサイズの予約特価は69,000ウォン、特価終了後は79,000ウォンです。\n\n1月28日に工場出荷予定で、旧正月連休前の韓国国内発送を目指しています。生産、入荷、通関の遅れにより、連休後（23日頃）の発送となる場合があります。"
+  ]
+};

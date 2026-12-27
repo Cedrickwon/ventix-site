@@ -5,6 +5,10 @@ const root = dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false,
+  images: {
+    qualities: [75, 85]
+  },
   turbopack: {
     root
   }
