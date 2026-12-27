@@ -9,6 +9,7 @@ import { campaignProducts, siteUrl, smartStore, storeProducts, youtubeChannel } 
 
 export const metadata = {
   alternates: { canonical: "/" },
+  verification: { google: "jbn1Fy8BpMk16SsniGdiFJOtjAiJjgheQ7P1RA42acc" },
   openGraph: {
     type: "website",
     siteName: "벤틱스 VENTIX",
