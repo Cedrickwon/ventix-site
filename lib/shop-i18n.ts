@@ -28,6 +28,7 @@ const messages: Translations = {
   "메뉴": ["菜单", "Menu", "メニュー"],
   "모바일 메뉴": ["移动端菜单", "Mobile menu", "モバイルメニュー"],
   "제품": ["产品", "Products", "製品"],
+  "제품을 찾을 수 없습니다.": ["找不到该产品。", "Product not found.", "商品が見つかりません。"],
   "전체 제품": ["全部产品", "All products", "すべての製品"],
   "베스트": ["热销", "Best Sellers", "人気商品"],
   "영상 가이드": ["视频指南", "Video Guides", "動画ガイド"],

@@ -6,7 +6,7 @@ import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import { getStoreCategory, shopProductUrl, type campaignProducts } from "@/lib/store";
 
 function numberLabel(value: number) {
@@ -65,9 +65,8 @@ export function ShopHero({ slides, initialIndex, locale }: { locale: Locale; sli
     return () => window.clearTimeout(timer);
   }, [carousel, index, paused, dragging]);
 
-  function select(event: MouseEvent<HTMLAnchorElement>, target: number) {
-    if (!carousel || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
+  function select(target: number) {
+    if (!carousel) return;
     carousel.scrollTo(target);
     rememberSlide(target);
   }
@@ -78,7 +77,6 @@ export function ShopHero({ slides, initialIndex, locale }: { locale: Locale; sli
         <div className="shop-hero-track" style={{ transform: `translate3d(-${initialIndex * 100}%, 0, 0)` }}>
           {slides.map((product, position) => {
             const href = `/products/${product.slug}`;
-            const Heading = position === index ? "h1" : "h2";
             return (
               <div key={product.slug} className="shop-hero-slide" data-product={product.slug} inert={position !== index}>
                 <Link className="shop-hero-media" href={href} aria-label={`${t(product.name)} · ${t("제품 보기")}`} draggable={false}>
@@ -95,10 +93,10 @@ export function ShopHero({ slides, initialIndex, locale }: { locale: Locale; sli
                   </span>
                 </Link>
                 <div className="shop-hero-content shop-width">
-                  <Heading>
-                    <span className="shop-kicker">{t(getStoreCategory(product.category).name)}</span>
+                  <h2>
+                    <span className="shop-kicker">{locale === "ko" && "벤틱스 "}{t(getStoreCategory(product.category).name)}</span>
                     <span className="shop-hero-title">{locale === "ko" ? product.name : t(product.campaign.title)}</span>
-                  </Heading>
+                  </h2>
                   <p className="shop-hero-description">{t(product.campaign.line)}</p>
                   <div className="shop-actions">
                     <Link className="shop-button" href={href}>{t("제품 보기")} <ArrowRight size={17} /></Link>
@@ -115,13 +113,13 @@ export function ShopHero({ slides, initialIndex, locale }: { locale: Locale; sli
           <span aria-hidden="true">{numberLabel(index + 1)}</span>
           <div className="shop-hero-dots" aria-label={t("슬라이드 선택")}>
             {slides.map((slide, position) => (
-              <a
+              <button
+                type="button"
                 key={slide.slug}
-                href={`/?slide=${position + 1}#hero-carousel`}
                 aria-label={t(slide.name)}
                 aria-current={position === index ? "true" : undefined}
-                onClick={(event) => select(event, position)}
-              ><span /></a>
+                onClick={() => select(position)}
+              ><span /></button>
             ))}
           </div>
           <span aria-hidden="true">{numberLabel(slides.length)}</span>

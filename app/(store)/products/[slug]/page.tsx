@@ -6,8 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import { ShopVideos } from "@/components/ShopVideos";
-import { getProduct } from "@/lib/products";
-import { getStoreCategory, shopProductUrl, smartStore, storeProducts } from "@/lib/store";
+import { productInfo } from "@/lib/shop-search";
+import { getStoreCategory, shopProductUrl, siteUrl, smartStore, storeProducts } from "@/lib/store";
 import { storeDetails, type DetailImage } from "@/lib/store-details";
 
 type ProductDetailPageProps = {
@@ -34,16 +34,28 @@ function ProductImage({ image, locale }: { image: DetailImage; locale: Locale })
   );
 }
 
+function findProduct(slug: string) {
+  return storeProducts.find((item) => item.slug === slug);
+}
+
 export async function generateMetadata({ params }: ProductDetailPageProps) {
   const { slug } = await params;
-  const current = storeProducts.find((item) => item.slug === slug);
-  const product = current ?? getProduct(slug);
-  const t = translator(await getLocale(), detailMessages);
+  const product = findProduct(slug);
+  const locale = await getLocale();
+  if (!product) return { title: translator(locale)("제품을 찾을 수 없습니다."), description: null };
+  const { title, description } = productInfo(product, locale);
+  const canonical = `/products/${slug}`;
   return {
-    title: t(product?.name ?? "제품"),
-    description: product && t(product.description),
-    alternates: current ? { canonical: `/products/${current.slug}` } : undefined,
-    robots: current ? undefined : { index: false }
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      url: canonical,
+      siteName: locale === "ko" ? "벤틱스" : "VENTIX",
+      title: `${title} | VENTIX`,
+      description,
+      images: [{ url: product.hero ?? product.image, alt: title }]
+    }
   };
 }
 
@@ -51,28 +63,40 @@ export default async function ProductDetailPage({
   params
 }: ProductDetailPageProps) {
   const { slug } = await params;
-  const listing = storeProducts.find((item) => item.slug === slug);
-  const legacy = getProduct(slug);
-  const product = listing ?? legacy;
+  const product = findProduct(slug);
   if (!product) notFound();
+  const category = getStoreCategory(product.category);
+  const categoryPath = `/products?category=${category.id}`;
   const locale = await getLocale();
   const t = translator(locale, detailMessages);
   const copy = translator(locale, detailCopy);
   const details = storeDetails[slug];
+  const { title, description } = productInfo(product, locale);
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t("전체 제품"), item: `${siteUrl}/products` },
+      { "@type": "ListItem", position: 2, name: t(category.name), item: siteUrl + categoryPath },
+      { "@type": "ListItem", position: 3, name: t(product.name) }
+    ]
+  };
 
   return (
     <main className="shop-width shop-interior">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
+      />
       <Link className="shop-text-link shop-back" href="/products"><ArrowLeft size={18} /> {t("제품 목록")}</Link>
-      <article className={listing ? "shop-detail" : "shop-detail shop-detail-text"}>
-        {listing && (
-          <a className="shop-detail-image" href={listing.hero ?? listing.image} target="_blank" rel="noreferrer" aria-label={`${t(product.name)} · ${t("크게 보기")}`}>
-            <Image src={listing.hero ?? listing.image} alt={t(product.name)} fill sizes="(max-width: 700px) 100vw, (min-width: 1344px) 666px, 52vw" quality={85} priority />
-          </a>
-        )}
+      <article className="shop-detail">
+        <a className="shop-detail-image" href={product.hero ?? product.image} target="_blank" rel="noreferrer" aria-label={`${t(product.name)} · ${t("크게 보기")}`}>
+          <Image src={product.hero ?? product.image} alt={title} fill sizes="(max-width: 700px) 100vw, (min-width: 1344px) 666px, 52vw" quality={85} priority />
+        </a>
         <div>
-          <p className="shop-product-category">{t(listing ? getStoreCategory(listing.category).name : legacy!.category)}</p>
+          <Link className="shop-product-category" href={categoryPath}>{t(category.name)}</Link>
           <h1>{t(product.name)}</h1>
-          <p className="shop-detail-description">{t(legacy?.detail ?? product.description)}</p>
+          <p className="shop-detail-description">{description}</p>
           {details && (
             <>
               <h2 className="shop-specs-title" id="specs-title">{t("스펙")}</h2>
@@ -83,20 +107,19 @@ export default async function ProductDetailPage({
               </dl>
             </>
           )}
-          {legacy && <ul className="shop-specs">{legacy.specs.map((spec) => <li key={spec}>{t(spec)}</li>)}</ul>}
           <div className="shop-detail-actions">
-            <a className="shop-button" href={listing ? shopProductUrl(listing) : smartStore}>{t(listing ? "네이버 구매" : "네이버 스마트스토어")} <ArrowUpRight size={17} /></a>
+            <a className="shop-button" href={shopProductUrl(product)}>{t("네이버 구매")} <ArrowUpRight size={17} /></a>
             {details?.body.includes("videos") && (
               <a className="shop-text-link" href="#product-videos"><Play size={16} /> {t("제품 소개 영상")}</a>
             )}
           </div>
         </div>
       </article>
-      {details && listing && (
+      {details && (
         <section className="shop-detail-section" aria-labelledby="detail-guide-title">
           <div className="shop-section-heading">
             <h2 id="detail-guide-title">{t("상세정보")}</h2>
-            <a className="shop-text-link" href={shopProductUrl(listing)}>{t("네이버 상세정보")} <ArrowUpRight size={17} /></a>
+            <a className="shop-text-link" href={shopProductUrl(product)}>{t("네이버 상세정보")} <ArrowUpRight size={17} /></a>
           </div>
           <div className="shop-detail-guide">
             {details.body.map((block, index) => {
@@ -104,7 +127,7 @@ export default async function ProductDetailPage({
               if (block === "naver-video") {
                 return (
                   <div className="shop-guide-copy" key={index}>
-                    <a className="shop-text-link" href={shopProductUrl(listing)} target="_blank" rel="noreferrer">
+                    <a className="shop-text-link" href={shopProductUrl(product)} target="_blank" rel="noreferrer">
                       <Play size={16} /> {t("네이버에서 상품 영상 보기")} <ArrowUpRight size={16} />
                     </a>
                   </div>
@@ -121,7 +144,7 @@ export default async function ProductDetailPage({
               }
               if ("heading" in block) {
                 return (
-                  <div className="shop-guide-copy" key={index}>
+                  <div className="shop-guide-copy" key={index} data-nosnippet={block.heading.includes("예약") ? "" : undefined}>
                     <h3>{t(block.heading)}</h3>
                     {block.text && <p>{locale !== "ko" && detailCopy[block.heading] ? copy(block.heading) : t(block.text)}</p>}
                   </div>

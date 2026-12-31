@@ -1,3 +1,4 @@
+import { catalogHeading, catalogInfo, productInfo } from "@/lib/shop-search";
 import { getLocale } from "@/lib/shop-locale";
 import { locales, translator } from "@/lib/shop-i18n";
 import Link from "next/link";
@@ -10,12 +11,13 @@ type ProductsPageProps = {
 };
 
 export async function generateMetadata({ searchParams }: ProductsPageProps) {
-  const t = translator(await getLocale());
-  const { q } = await searchParams;
+  const locale = await getLocale();
+  const { category: id, q } = await searchParams;
+  const category = storeCategories.find((item) => item.id === id);
+  const canonical = category ? `/products?category=${category.id}` : "/products";
   return {
-    title: t("제품"),
-    description: t("벤틱스 에어텐트, 캠핑 에어매트, 에어베개와 액세서리를 둘러보세요."),
-    alternates: { canonical: "/products" },
+    ...catalogInfo(locale, category),
+    alternates: { canonical },
     robots: q ? { index: false, follow: true } : undefined
   };
 }
@@ -30,14 +32,17 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const results = storeProducts.filter((product) => {
     const group = getStoreCategory(product.category);
     const terms = locales.flatMap((code) => [product.name, product.description, group.name].map(translator(code)));
-    const text = [...terms, product.campaign?.title, group.english].join(" ").toLocaleLowerCase();
+    const text = [
+      ...terms, product.campaign?.title, group.english, productInfo(product, "ko").title,
+      "벤틱스코리아 ventixkorea"
+    ].join(" ").toLocaleLowerCase();
     return (!category || product.category === category.id) && words.every((word) => text.includes(word));
   });
 
   return (
     <main className="shop-width shop-interior">
       <div className="shop-page-heading">
-        <h1>{t("제품")}</h1>
+        <h1>{catalogHeading(locale, category)}</h1>
         <form action="/products" id="catalog-search" className="shop-search-form" role="search">
           {category && <input type="hidden" name="category" value={category.id} />}
           <input aria-label={t("상품 검색")} placeholder={t("제품명으로 검색")} type="search" name="q" defaultValue={query} key={query} maxLength={100} />
@@ -52,6 +57,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           }}>{t(item.name)}</Link>
         ))}
       </nav>
+      {category && !query && locale === "ko" && (
+        <p className="shop-catalog-intro">{catalogInfo(locale, category).description}</p>
+      )}
       {results.length ? (
         <section className="shop-grid" aria-label={t("상품 목록")}>
           {results.map((product) => <ShopProductCard key={product.slug} product={product} locale={locale} />)}

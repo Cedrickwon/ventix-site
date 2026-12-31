@@ -6,9 +6,10 @@ import { ShopSellerLink } from "@/components/ShopSellerDialog";
 import { smartStore } from "@/lib/store";
 
 export async function generateMetadata() {
-  const t = translator(await getLocale());
+  const locale = await getLocale();
+  const t = translator(locale);
   return {
-    title: t("고객지원"),
+    title: locale === "ko" ? "고객지원 · 제품 문의, 배송 및 교환 안내" : t("고객지원"),
     description: t("구매하신 상품의 문의, 배송 및 교환 안내는 벤틱스 스마트스토어에서 확인하실 수 있습니다."),
     alternates: { canonical: "/contact" }
   };
